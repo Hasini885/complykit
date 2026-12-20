@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  filingMonth,
   EMPTY_GST,
   GSTIN_RE,
   activeIn,
@@ -78,4 +79,9 @@ test("a quarterly return is kept and counts as done for the month", () => {
   assert.equal(statusOf({ "2026-11": { a: { g1: "na" } } }, "2026-11", "a").g1, "na");
   assert.equal(statusOf({ "2026-11": { a: { g1: "junk" } } }, "2026-11", "a").g1, "notfiled");
   assert.deepEqual(monthSummary(data, "2026-11"), { total: 2, filed: 1, notFiled: 1 });
+});
+
+test("the filing month is the month before, across a year end", () => {
+  assert.equal(filingMonth(new Date(2026, 11, 20)), "2026-11");
+  assert.equal(filingMonth(new Date(2027, 0, 5)), "2026-12");
 });

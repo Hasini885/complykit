@@ -9,7 +9,7 @@ import { usePortfolio } from "@/components/portfolio/portfolio-provider";
 import { useStoredJson } from "@/lib/stored-json";
 import { buildPortfolioReport } from "@/lib/portfolio/report";
 import { today } from "@/lib/dates";
-import { EMPTY_GST, GST_KEY, currentMonth, monthSummary } from "@/lib/gst/register";
+import { EMPTY_GST, GST_KEY, filingMonth, monthSummary } from "@/lib/gst/register";
 import { EMPTY_TASKS, TASKS_KEY, isoToday, taskSummary } from "@/lib/tasks/tasks";
 
 /**
@@ -29,10 +29,10 @@ export function ToolHub() {
   const lines = {
     gst: gstReady
       ? (() => {
-          const s = monthSummary(gst, currentMonth());
+          const s = monthSummary(gst, filingMonth());
           return gst.clients.length === 0
             ? "No GST clients yet"
-            : `${s.total} clients · ${s.notFiled} not filed this month`;
+            : `${s.total} clients · ${s.notFiled} not filed for last month`;
         })()
       : null,
     mca: ready

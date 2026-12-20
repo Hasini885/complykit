@@ -21,7 +21,7 @@ import {
   GST_LOGIN_URL,
   GSTIN_RE,
   activeIn,
-  currentMonth,
+  filingMonth,
   fromBackup,
   monthLabel,
   isDone,
@@ -167,7 +167,7 @@ const dmy = (iso) => (iso ? iso.split("-").reverse().join("-") : "");
 
 export function GstRegisterView() {
   const [data, setData, ready] = useStoredJson(GST_KEY, EMPTY_GST);
-  const [month, setMonth] = React.useState(currentMonth);
+  const [month, setMonth] = React.useState(filingMonth);
   const [query, setQuery] = React.useState("");
   const valueOf = React.useCallback((c, key) => {
     const col = REGISTER_COLS.find((x) => x.key === key);
@@ -514,7 +514,7 @@ const STATUS_TONE = {
 
 export function GstReturnsView() {
   const [data, setData, ready] = useStoredJson(GST_KEY, EMPTY_GST);
-  const [month, setMonth] = React.useState(currentMonth);
+  const [month, setMonth] = React.useState(filingMonth);
   const [query, setQuery] = React.useState("");
   const valueOf = React.useCallback(
     (c, key) => {

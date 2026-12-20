@@ -132,3 +132,8 @@ export function shiftMonth(month, by) {
 export function currentMonth(now = new Date()) {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 }
+
+/** The month whose returns are being filed now: returns for a month are filed in the next one. */
+export function filingMonth(now = new Date()) {
+  return shiftMonth(currentMonth(now), -1);
+}
