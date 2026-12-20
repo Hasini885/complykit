@@ -52,12 +52,13 @@ export function normaliseGstin(v) {
 
 /**
  * A return's status for the month. "quarterly": the client files this return
- * quarterly (QRMP), so nothing is pending for it this month.
+ * quarterly (QRMP), so nothing is pending for it this month. "na": the return
+ * does not apply to the client this month.
  */
-export const RETURN_STATUSES = ["filed", "notfiled", "quarterly"];
+export const RETURN_STATUSES = ["filed", "notfiled", "quarterly", "na"];
 
-/** Nothing pending for this return this month (filed, or filed quarterly). */
-export const isDone = (v) => v === "filed" || v === "quarterly";
+/** Nothing pending for this return this month (filed, filed quarterly, or not applicable). */
+export const isDone = (v) => v === "filed" || v === "quarterly" || v === "na";
 
 const known = (v) => (RETURN_STATUSES.includes(v) ? v : "notfiled");
 

@@ -14,4 +14,5 @@ test("pasted GST status", () => {
   for (const v of ["Filed", "filed", " YES ", "done"]) assert.equal(pastedFiled(v), "filed", v);
   for (const v of ["Not Filed", "", "no", "pending"]) assert.equal(pastedFiled(v), "notfiled", v);
   for (const v of ["Quarterly", "q", "QRMP"]) assert.equal(pastedFiled(v), "quarterly", v);
+  for (const v of ["N/A", "na", "Not applicable"]) assert.equal(pastedFiled(v), "na", v);
 });

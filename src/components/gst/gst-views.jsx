@@ -82,7 +82,7 @@ function GstTop({ title, data, month, onShift }) {
             <Num value={sum.filed} label="Filed" className="text-emerald-500" />
           </div>
           <p className="mt-2 text-[11px] text-muted-foreground">
-            Filed means both GSTR-1 and GSTR-3B are filed for the month (Quarterly counts as filed).
+            Filed means both GSTR-1 and GSTR-3B are filed for the month (Quarterly and N/A count as filed).
           </p>
         </div>
         <MiniCalendar
@@ -504,11 +504,12 @@ const RETURN_COLS = [
   { key: "g3b", label: "GSTR-3B", width: 160, status: true },
   { key: "remarks", label: "Remarks", width: 300 },
 ];
-const filedLabel = (v) => ({ filed: "Filed", quarterly: "Quarterly" })[v] ?? "Not Filed";
+const filedLabel = (v) => ({ filed: "Filed", quarterly: "Quarterly", na: "N/A" })[v] ?? "Not Filed";
 const STATUS_TONE = {
   filed: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
   quarterly: "bg-sky-500/15 text-sky-600 dark:text-sky-400",
   notfiled: "bg-destructive/15 text-destructive",
+  na: "bg-muted text-muted-foreground",
 };
 
 export function GstReturnsView() {
@@ -714,6 +715,7 @@ export function GstReturnsView() {
                           <option value="filed">Filed</option>
                           <option value="notfiled">Not Filed</option>
                           <option value="quarterly">Quarterly</option>
+                          <option value="na">N/A</option>
                         </select>
                       ) : (
                         <input
@@ -756,10 +758,10 @@ export function GstReturnsView() {
  * installed, starting a check, and taking in the results it reads (each one
  * acknowledged, so it is applied once).
  */
-/** One return's status read by the GST Helper; a return marked Quarterly is not turned into Not Filed. */
+/** One return's status read by the GST Helper; a return marked Quarterly or N/A is not turned into Not Filed. */
 function helperStatus(data, r, key) {
   const now = statusOf(data.status, r.month, r.clientId)[key];
-  if (now === "quarterly" && r[key] === "notfiled") return data;
+  if ((now === "quarterly" || now === "na") && r[key] === "notfiled") return data;
   return withStatus(data, r.month, r.clientId, key, r[key]);
 }
 

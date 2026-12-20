@@ -1,9 +1,10 @@
 /** Turning text pasted from Excel into the values the sheets keep. */
 
-/** "Filed" / "yes" → "filed"; "Quarterly" / "Q" / "QRMP" → "quarterly"; anything else → "notfiled" (pasted GST status). */
+/** "Filed" / "yes" → "filed"; "Quarterly" / "Q" / "QRMP" → "quarterly"; "N/A" / "NA" → "na"; anything else → "notfiled" (pasted GST status). */
 export function pastedFiled(v) {
   const t = String(v).trim();
   if (/^(quarterly|qtrly|qtr|q|qrmp)$/i.test(t)) return "quarterly";
+  if (/^(n\/?a|not applicable)$/i.test(t)) return "na";
   return /^(filed|yes|y|done|✓)$/i.test(t) ? "filed" : "notfiled";
 }
 
