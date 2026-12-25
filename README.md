@@ -5,90 +5,116 @@
 <h1 align="center">CA Compliance Tool</h1>
 
 <p align="center">
-  <strong>Live: <a href="https://cacompliancetool.com">cacompliancetool.com</a></strong>
+  A free compliance workspace for CA and CS practices in India.<br />
+  <strong><a href="https://cacompliancetool.com">cacompliancetool.com</a></strong>
 </p>
 
-CA Compliance Tool is one workspace for a CA or CS practice in India. It covers Companies Act (MCA) filings and due dates, GST clients and return status, late fees, documents, bank statements and the firm's task list, so you don't have to track them across Excel sheets.
+CA Compliance Tool keeps a practice's compliance work in one place: MCA filings and due dates, GST clients and return status, late fees, documents, bank statements and the firm's task list. It replaces the separate Excel sheets most firms use for these.
+
+## Free pages, no account needed
+
+| Page | What it does |
+| --- | --- |
+| [ROC late fee calculator](https://cacompliancetool.com/roc-late-fee-calculator) | Additional fee for AOC-4, MGT-7, ADT-1, DPT-3, DIR-12 and other MCA forms. Common forms also have their own page, such as [AOC-4](https://cacompliancetool.com/roc-late-fee/aoc-4) |
+| [ROC due dates](https://cacompliancetool.com/roc-due-dates) | When each MCA and LLP form is due, and what starts the clock |
+| [Companies Act sections](https://cacompliancetool.com/companies-act-sections) | Key sections of the 2013 Act in plain language, with penalties and forms |
+| [GST return status](https://cacompliancetool.com/gst-return-status) | How to track GSTR-1 and GSTR-3B for many clients |
+| [Bank statement to Excel](https://cacompliancetool.com/bank-statement-to-excel) | How a bank statement PDF becomes a spreadsheet |
+| [Choosing compliance software](https://cacompliancetool.com/compliance-software-for-ca-firms) | A guide for CA firms |
 
 ## The six tools
 
-The dashboard opens on six tools. The top bar shows only the pages of the tool that's open, and the menu button lists every tool.
+Sign in with a free account to use these.
 
 ### MCA
 
-- **Dashboard:** post-incorporation and annual compliance tables for every company (AOC-4, MGT-7/7A, ADT-1, DPT-3, INC-20A, DIR-3 KYC, ITR and more), with overdue and upcoming filings and a compliance calendar.
-- **Due dates worked out for you** from each company's incorporation date, AGM, financial year and auditor appointment, including first and subsequent auditor ADT-1.
-- **Company Master Data:** a four-step company form (master data, directors and authorised person, consultant, applicability of special forms).
-- **Import from MCA master data:** upload the MCA master data PDF or Excel and the company details (CIN, capital, registered office, email) and directors fill in. Scanned or "Print to PDF" files are read with in-browser OCR. Several files can be uploaded at once, and companies already added are skipped.
-- **Challan upload:** upload MCA challans or ITR acknowledgements and the tool reads the SRN or acknowledgement number, matches the company and form, and marks the filing as filed. Handles batches and warns about duplicates.
-- **Director Master and Consultant Master:** each director once by DIN with every company they sit on and their KYC status; consultants with their companies. PDF and Excel reports.
-
-### Late Fee Calculator
-
-Late fee for every ROC form (AOC-4, MGT-7/7A, ADT-1, DPT-3, DIR-12, PAS-3, MGT-14, CHG-1 ad valorem, DIR-3 KYC, MSME-1 and more) and ITR, with a quick compare.
+- **Dashboard:** post-incorporation and annual filings for every company (AOC-4, MGT-7/7A, ADT-1, DPT-3, INC-20A, DIR-3 KYC, ITR and more), with overdue and upcoming filings and a calendar.
+- **Due dates worked out for you** from each company's incorporation date, AGM, financial year and auditor appointment.
+- **Company Master Data:** company details, directors, consultant and the special forms that apply.
+- **Import from MCA master data:** upload the PDF or Excel file and the company and its directors fill in. Scanned files are read with OCR in the browser. Several files can be uploaded at once.
+- **Challan upload:** reads the SRN or acknowledgement number from MCA challans and ITR acknowledgements, finds the matching company and form, and marks it as filed.
+- **Director Master and Consultant Master:** each director once by DIN, with their companies and KYC status, and each consultant with their companies.
 
 ### GST
 
-- **Client Register:** GST clients with GSTIN, portal user name and password (masked until shown), registration details and folder.
+- **Client Register:** GSTIN, portal login, registration details and folder for each client.
 - **Return Filing Status:** GSTR-1 and GSTR-3B filed or not, month by month, for every client.
-- **GST Helper (free Chrome extension):** fills the GST portal login for you (you type the captcha) and checks every client's filing status from the public Search Taxpayer page. Download it from the Helper Guide page; the source is in `extensions/gst-helper`.
+- **GST Helper:** a free Chrome extension that fills the GST portal login (you type the captcha) and checks filing status on the public Search Taxpayer page. Install it from the Helper Guide page in the tool.
+
+### Late Fee Calculator
+
+Late fees for ROC forms, including CHG-1 ad valorem fees, and for ITR, with a quick compare.
 
 ### Document Generator
 
-Board and general meeting notices, resolutions, DIR-2, DIR-8, MBP-1 and letters, pre-filled from the company's details and downloaded as Word or PDF.
+Meeting notices, resolutions, DIR-2, DIR-8, MBP-1 and letters, filled in from the company's details and downloaded as Word or PDF.
 
 ### Bank Statement to Excel
 
-Converts a bank statement PDF into a spreadsheet and lets you tag each transaction to a ledger before downloading.
+Converts a bank statement PDF to a spreadsheet and lets you tag each transaction to a ledger.
 
 ### Task Manager
 
-Every client task with assignee, deadline, fee and status (Pending, Client Pending, Officer Pending, Finished). Sort, filter, drag rows into your own order, and see overdue counts on the dashboard.
+Client tasks with assignee, deadline, fee and status, which you can sort, filter and reorder.
 
-## Also included
+## Your data
 
-- **Excel-style sheets** across the GST and Task Manager pages, with Excel export.
-- **Accounts and sync:** sign in with Clerk. Your data is saved privately to your account and appears on any device; the account's saved copy always wins. Export and import everything as JSON.
-- **Install as an app and use offline:** the site installs as a PWA. Pages are kept on the device, the last signed-in account's data opens without internet, and changes are saved to the account when you're back online. Signing out clears it.
-- **Reference:** forms, sections, applicability checks, incorporation and checklists.
+- **Saved to your account:** your work syncs to private storage and appears on any device you sign in on.
+- **Works offline:** install the site as an app, and it opens without internet and saves your changes when you're back online. Signing out clears the data from that device.
+- **Yours to take:** export and import everything as one file. Keep your own backups.
+- **Documents are read in your browser.** If the site owner turns on the optional AI reader, a scanned PDF that can't be read in the browser can be sent to that AI service.
 
-## Privacy
+See the [Privacy Policy](https://cacompliancetool.com/privacy) and [Terms](https://cacompliancetool.com/terms).
 
-Uploaded PDFs and Excel files are read in your browser and aren't sent to a third-party API. No other user can see your client data. GST portal passwords are stored only in your account's data; the GST Helper holds them for at most three minutes to fill the login form.
+## For developers
 
-## Built with
+**Built with** Next.js 16 (App Router), React 19, JavaScript, Tailwind CSS v4, shadcn/ui, Clerk (sign-in) and Vercel with Vercel Blob (hosting and storage). Documents are read with pdf.js, Tesseract.js and read-excel-file, and created with docx, jsPDF and write-excel-file.
 
-- Next.js 16 (App Router) and React 19, written in JavaScript
-- Tailwind CSS v4 and shadcn/ui
-- Clerk for authentication
-- pdf.js, Tesseract.js (OCR) and read-excel-file for in-browser document reading; docx, jsPDF and write-excel-file for downloads
-- Vercel for hosting, with Vercel Blob for private account storage
-
-## Running locally
+### Run it locally
 
 ```bash
 npm install
-npm run dev            # http://localhost:3000
-npm test               # unit tests
-npm run lint           # eslint
-npm run build          # production build
-npm run zip:extension  # rebuild public/downloads/gst-helper.zip after editing the extension
+cp .env.example .env.local   # then fill in the values below
+npm run dev                  # http://localhost:3000
 ```
-
-Create a `.env.local` with:
 
 | Variable | Needed for |
 | --- | --- |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Sign-in |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Sign-in (required). Use Clerk **development** keys locally: live keys only work on the live domain |
 | `BLOB_READ_WRITE_TOKEN` | Saving account data to Vercel Blob |
-| `ADMIN_EMAILS` | Optional: comma-separated emails that can open `/admin/users` |
-| `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` | Optional: AI fallback for scanned PDFs on the Applicability page. Without it, nothing is sent to an AI service |
-| `KIT_API_KEY`, `KIT_FORM_ID` | Optional: newsletter sign-up |
+| `ADMIN_EMAILS` | Optional: comma-separated emails that can open the admin page |
+| `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` | Optional: AI reader for scanned PDFs. `GEMINI_MODEL` changes the Gemini model |
+| `KIT_API_KEY`, `KIT_FORM_ID` | Optional: deadline alerts sign-up |
 
-Never commit `.env*` files.
+Never commit `.env.local` or any key.
+
+### Check a change
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+A push to `master` deploys to the live site, so run all three first. After editing the extension, run `npm run zip:extension` to rebuild its download.
+
+### Where things are
+
+| Folder | Contents |
+| --- | --- |
+| `src/app/(app)` | The tools, behind sign-in |
+| `src/app/(public)` | The free pages |
+| `src/app/api` | Account data, PDF reading, email sign-up and billing (subscriptions are switched off) |
+| `src/components` | Screens and shared parts |
+| `src/config` | Site name, menus and the list of public pages |
+| `src/data` | Forms, fees, sections and due dates |
+| `src/lib` | Calculations and file reading, with their tests |
+| `extensions/gst-helper` | Source of the GST Helper extension |
+
+To add a public page, list it in `src/config/public-pages.js`. That opens it without sign-in and adds it to the sitemap.
 
 ## Disclaimer
 
-CA Compliance Tool is a reference tool for general information only and is not legal or professional advice. Always check due dates and requirements against the Companies Act, the GST law, the Rules and the official MCA and GST portals.
+CA Compliance Tool gives general information only and is not legal or professional advice. Fees, forms and due dates change often. Always check them against the Companies Act, the GST law, the Rules and the official MCA and GST portals.
 
 © 2026 CA Compliance Tool. All rights reserved.
