@@ -53,13 +53,17 @@ export const PUBLIC_UPDATED = "2026-12-25";
 /** Every page for sitemap.xml. */
 export const PUBLIC_PATHS = [
   "/",
+  "/compliance-software-for-ca-firms",
   ...FREE_TOOLS.map((t) => t.href),
   ...LATE_FEE_PAGES.map((id) => `/roc-late-fee/${id}`),
   "/privacy",
   "/terms",
 ];
 
-const OPEN = new Set([...PUBLIC_PATHS, "/robots.txt", "/sitemap.xml"]);
+/** Proves to Bing and others (indexnow.org) that page updates come from this site. Public by design, not a secret. */
+export const INDEXNOW_KEY = "2a70a856ef15d167d75d1e724e7ef384";
+
+const OPEN = new Set([...PUBLIC_PATHS, "/robots.txt", "/sitemap.xml", `/${INDEXNOW_KEY}.txt`]);
 
 /** Served without the sign-in service at all, so visitors and crawlers without cookies are never redirected. */
 export const isOpenPath = (pathname) => OPEN.has(pathname);

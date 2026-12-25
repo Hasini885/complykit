@@ -1,6 +1,7 @@
-import { auth } from "@clerk/nextjs/server";
+import { auth, clerkClient } from "@clerk/nextjs/server";
 import { get, put } from "@vercel/blob";
 
+import { accountIdOf } from "@/lib/account-id";
 import { isAccountData } from "@/lib/sync-plan";
 
 /**
@@ -13,13 +14,24 @@ import { isAccountData } from "@/lib/sync-plan";
 
 const MAX_BYTES = 4_000_000;
 const pathFor = (userId) => `accounts/${userId}.json`;
+
+/** Clerk user id -> the id the data is filed under. It never changes for a user, so it is looked up once. */
+const accountIds = new Map();
+async function accountIdFor(userId) {
+  if (!accountIds.has(userId)) {
+    const client = await clerkClient();
+    accountIds.set(userId, accountIdOf(await client.users.getUser(userId)));
+  }
+  return accountIds.get(userId);
+}
+
 const noStore = { "Cache-Control": "no-store" };
 
 export async function GET() {
   const { userId } = await auth();
   if (!userId) return Response.json({ error: "Sign in first." }, { status: 401, headers: noStore });
   try {
-    const found = await get(pathFor(userId), { access: "private", useCache: false });
+    const found = await get(pathFor(await accountIdFor(userId)), { access: "private", useCache: false });
     if (!found || found.statusCode !== 200) return Response.json({ data: null }, { headers: noStore });
     const data = JSON.parse(await new Response(found.stream).text());
     return Response.json({ data: isAccountData(data) ? data : null }, { headers: noStore });
@@ -46,7 +58,7 @@ export async function PUT(request) {
     return Response.json({ error: "That is not CA Compliance Tool data." }, { status: 400, headers: noStore });
   }
   try {
-    await put(pathFor(userId), JSON.stringify(data), {
+    await put(pathFor(await accountIdFor(userId)), JSON.stringify(data), {
       access: "private",
       addRandomSuffix: false,
       allowOverwrite: true,

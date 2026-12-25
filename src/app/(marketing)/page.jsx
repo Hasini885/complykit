@@ -191,8 +191,27 @@ export default function LandingPage() {
             <Stat value={TOOLS_ON_PAGE.length} label="tools in one workspace" />
             <Stat value={PAGE_COUNT} label="registers, trackers and generators" />
             <Stat value={1} label="login, the same data on every device" />
-            <Stat value="₹0" label="to use, forever" />
+            <Stat value="₹0" label="to use" />
           </dl>
+        </section>
+
+        {/* ----------------------------------------------------- what it is */}
+        <section id="about" className="mx-auto max-w-4xl scroll-mt-24 px-4 pt-24 sm:px-6">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">What is {site.name}?</h2>
+          <p className="mt-5 text-lg leading-relaxed">
+            {site.name} is a free, browser-based compliance workspace for Chartered Accountants (CAs) and Company
+            Secretaries in India. It tracks GSTR-1 and GSTR-3B status for every client, works out MCA due dates and ROC
+            late fees for every company, converts bank statements to Excel, prepares company documents and assigns tasks
+            to staff.
+          </p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            It does not file returns, reconcile GSTR-2B or prepare TDS and income tax returns. Not sure what you need?
+            Read{" "}
+            <Link href="/compliance-software-for-ca-firms" className="text-primary underline underline-offset-4">
+              how to choose compliance software for a CA firm
+            </Link>
+            .
+          </p>
         </section>
 
         {/* ----------------------------------------------------------- tools */}
@@ -370,7 +389,8 @@ export default function LandingPage() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
-          <AlertsSignup />
+          {/* Shown only once the email service is connected: no form that cannot work. */}
+          {process.env.KIT_API_KEY && process.env.KIT_FORM_ID ? <AlertsSignup /> : null}
           <p className="mt-6 text-center text-xs text-muted-foreground">
             MCA reference compiled from the{" "}
             <a

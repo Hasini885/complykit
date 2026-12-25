@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { PortfolioProvider } from "@/components/portfolio/portfolio-provider";
 import { AccountSyncProvider, useAccountSync } from "@/components/sync/account-sync";
 import { SubscriptionBanner } from "@/components/billing/subscription-banner";
+import { accountIdOf } from "@/lib/account-id";
 import { activateUserStorage } from "@/lib/user-storage";
 import { offlineUserFor } from "@/lib/offline-user";
 import { features } from "@/config/site";
@@ -87,7 +88,7 @@ export function AppShell({ children }) {
       return null;
     }
   }, [offlineMode]);
-  const userId = user?.id ?? offlineUser;
+  const userId = accountIdOf(user) ?? offlineUser;
 
   // Back online after opening offline: reload so sign-in loads and the changes are saved.
   React.useEffect(() => {

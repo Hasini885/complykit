@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
 
+import { accountIdOf } from "@/lib/account-id";
 import { allNavItems } from "@/config/navigation";
 import { forgetOfflineUser, rememberOfflineUser } from "@/lib/offline-user";
 
@@ -27,7 +28,7 @@ async function tell(msg) {
  */
 export function ServiceWorker() {
   const { isLoaded, user } = useUser();
-  const userId = user?.id ?? null;
+  const userId = accountIdOf(user);
   const on = process.env.NODE_ENV === "production";
 
   useEffect(() => {
