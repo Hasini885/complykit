@@ -37,9 +37,19 @@ const nextConfig = {
       },
     ];
   },
-  // The forms library was removed; old links land on the dashboard.
   async redirects() {
-    return [{ source: "/forms", destination: "/dashboard", permanent: false }];
+    return [
+      // Sign-in only works on the main domain, so the old addresses go there, same page.
+      // API calls and the service worker file are left alone: neither copes with a redirect.
+      ...["complykitapp.vercel.app", "cacompliancetool.vercel.app"].map((host) => ({
+        source: "/:path((?!api/|sw\\.js).*)",
+        has: [{ type: "host", value: host }],
+        destination: "https://cacompliancetool.com/:path",
+        permanent: true,
+      })),
+      // The forms library was removed; old links land on the dashboard.
+      { source: "/forms", destination: "/dashboard", permanent: false },
+    ];
   },
 };
 
