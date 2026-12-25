@@ -32,3 +32,12 @@ export function checkEmail(email) {
 export function otpInput(value) {
   return value.replace(/\D/g, "").slice(0, 6);
 }
+
+/**
+ * When the password was right but Clerk wants the new device confirmed: the
+ * email a code can be sent to. Null when no such step is needed or possible.
+ */
+export function newDeviceFactor(result) {
+  if (!["needs_second_factor", "needs_client_trust"].includes(result?.status)) return null;
+  return result.supportedSecondFactors?.find((f) => f.strategy === "email_code" && f.emailAddressId) ?? null;
+}

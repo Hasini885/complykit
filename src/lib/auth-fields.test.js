@@ -24,3 +24,13 @@ test("sign-up password: any length the user likes, typed the same twice", () => 
   assert.ok(checkSignUp({ ...ok, password: "", confirm: "" }).password);
   assert.ok(checkSignUp({ ...ok, password: "longenough", confirm: "different" }).confirm);
 });
+
+test("a new device asks for a code by email, whichever way Clerk names the step", async () => {
+  const { newDeviceFactor } = await import("@/lib/auth-fields");
+  const email = { strategy: "email_code", emailAddressId: "idn_1" };
+  for (const status of ["needs_second_factor", "needs_client_trust"]) {
+    assert.equal(newDeviceFactor({ status, supportedSecondFactors: [{ strategy: "phone_code" }, email] }), email);
+    assert.equal(newDeviceFactor({ status, supportedSecondFactors: null }), null);
+  }
+  assert.equal(newDeviceFactor({ status: "complete", supportedSecondFactors: [email] }), null);
+});

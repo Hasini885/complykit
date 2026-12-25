@@ -10,10 +10,11 @@ import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
 import { Input } from "@/components/ui/input";
 import { Field, PasswordInput, messageOf } from "@/components/auth/otp-sign-up";
 import { emailInput } from "@/lib/input-filters";
-import { checkEmail, otpInput } from "@/lib/auth-fields";
+import { checkEmail, newDeviceFactor, otpInput } from "@/lib/auth-fields";
 
 /**
- * Sign in with email and password (no email is sent). "Forgot password?"
+ * Sign in with email and password. On a new device Clerk also asks for a code
+ * sent to a verified email, once the password is right. "Forgot password?"
  * resets it: a 6-digit code is emailed, then the user chooses a new password
  * and is signed in. A one-time sign-in code by email is offered as well.
  */
@@ -31,6 +32,8 @@ export function OtpSignIn() {
   const [code, setCode] = React.useState("");
   const [error, setError] = React.useState(null);
   const [busy, setBusy] = React.useState(false);
+  // The code on screen confirms a new device (after the password), rather than signing in by itself.
+  const [newDevice, setNewDevice] = React.useState(false);
 
   /** Back to the page the user was opening, but only a page on this site. */
   function destination() {
@@ -70,6 +73,14 @@ export function OtpSignIn() {
       if (result.status === "complete" && result.createdSessionId) {
         await setActive({ session: result.createdSessionId });
         router.push(destination());
+        return;
+      }
+      const factor = newDeviceFactor(result);
+      if (factor) {
+        await result.prepareSecondFactor({ strategy: "email_code", emailAddressId: factor.emailAddressId });
+        setCode("");
+        setNewDevice(true);
+        setStep("code");
       } else {
         setError('Sign-in could not be completed. Try "Email me a code" below.');
       }
@@ -94,6 +105,7 @@ export function OtpSignIn() {
         return;
       }
       await signIn.prepareFirstFactor({ strategy: "email_code", emailAddressId: factor.emailAddressId });
+      setNewDevice(false);
       setStep("code");
     } catch (err) {
       fail(err);
@@ -111,7 +123,9 @@ export function OtpSignIn() {
     }
     setBusy(true);
     try {
-      const result = await signIn.attemptFirstFactor({ strategy: "email_code", code });
+      const result = newDevice
+        ? await signIn.attemptSecondFactor({ strategy: "email_code", code })
+        : await signIn.attemptFirstFactor({ strategy: "email_code", code });
       if (result.status === "complete" && result.createdSessionId) {
         await setActive({ session: result.createdSessionId });
         router.push(destination());
@@ -275,8 +289,8 @@ export function OtpSignIn() {
     return (
       <form onSubmit={verify} className="space-y-4">
         <p className="rounded-xl bg-muted/50 px-3 py-2 text-sm">
-          We emailed a 6-digit code to <span className="font-semibold">{email.trim()}</span>. Check spam if it
-          doesn&apos;t arrive.
+          {newDevice ? "This is a new device, so we need to check it's you. " : null}We emailed a 6-digit code to{" "}
+          <span className="font-semibold">{email.trim()}</span>. Check spam if it doesn&apos;t arrive.
         </p>
         <Field label="Code" error={error ?? undefined}>
           <Input
@@ -300,13 +314,13 @@ export function OtpSignIn() {
         <button
           type="button"
           onClick={() => {
-            setStep("email");
+            setStep(newDevice ? "password" : "email");
             setCode("");
             setError(null);
           }}
           className="w-full text-center text-xs text-muted-foreground hover:text-foreground"
         >
-          Use a different email
+          {newDevice ? "Back to sign in" : "Use a different email"}
         </button>
       </form>
     );
