@@ -12,6 +12,7 @@ import "./globals.css";
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 
 export const metadata = {
+  metadataBase: new URL(site.url),
   title: {
     default: `${site.name} — ${site.edition}`,
     template: `%s · ${site.name}`,

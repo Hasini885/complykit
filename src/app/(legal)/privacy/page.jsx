@@ -1,6 +1,6 @@
 import { site } from "@/config/site";
 
-export const metadata = { title: "Privacy Policy" };
+export const metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy" } };
 
 const UPDATED = "2 November 2026";
 

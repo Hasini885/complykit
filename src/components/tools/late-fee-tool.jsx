@@ -39,8 +39,8 @@ const QUICK_FORMS = CALC_FORMS.filter((f) => f.group === "dashboard");
 const OTHER_FORMS = CALC_FORMS.filter((f) => f.group !== "dashboard");
 const digits = (v) => Number(String(v).replace(/[^\d]/g, "")) || 0;
 
-export function LateFeeTool() {
-  const [formId, setFormId] = React.useState("aoc-4");
+export function LateFeeTool({ initialForm = "aoc-4" }) {
+  const [formId, setFormId] = React.useState(initialForm);
   const [companyType, setCompanyType] = React.useState("private");
   const [capital, setCapital] = React.useState("100000");
   const [mode, setMode] = React.useState("dates");

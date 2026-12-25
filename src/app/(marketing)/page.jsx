@@ -23,17 +23,20 @@ import {
 import { site, legal, MCA_URL } from "@/config/site";
 import { allNavItems, hubTools, LAW_UPDATED } from "@/config/navigation";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Faq, FreeToolCards, JsonLd } from "@/components/public/public-parts";
+import { homeJsonLd, publicMetadata } from "@/lib/seo";
 import { IconTile, tintFor } from "@/components/shared/icon-tile";
 import { AlertsSignup } from "@/components/alerts-signup";
 import { SiteFooter } from "@/components/site-footer";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { ProductPreview } from "@/components/landing/product-preview";
 
-export const metadata = {
-  title: { absolute: `${site.name}: GST, MCA and practice tools for CAs` },
+export const metadata = publicMetadata({
+  path: "/",
+  title: `${site.name}: Free Compliance Software for CAs in India`,
   description: site.description,
-};
+  absolute: true,
+});
 
 /**
  * Every tool and its pages, straight from the navigation, in dashboard order:
@@ -143,6 +146,7 @@ const FAQ = [
 export default function LandingPage() {
   return (
     <div className="relative isolate min-h-full overflow-x-clip">
+      <JsonLd data={homeJsonLd()} />
       <LandingHeader />
 
       <main>
@@ -154,13 +158,13 @@ export default function LandingPage() {
               Free to use · Built for CA practices
             </p>
             <h1 className="font-heading text-5xl leading-[1.02] font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
-              Your whole practice,{" "}
-              <span className="brand-satin-text bg-clip-text text-transparent">one workspace.</span>
+              The compliance tool for{" "}
+              <span className="brand-satin-text bg-clip-text text-transparent">CA practices.</span>
             </h1>
             <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
-              GST return status for every client, MCA compliance for every company, late fees, bank statements,
-              documents and your team&apos;s tasks. {site.name} keeps it all in one place, in sheets that work like
-              Excel.
+              Your whole practice in one workspace: GST return status for every client, MCA compliance for every
+              company, late fees, bank statements, documents and your team&apos;s tasks. {site.name} keeps it all in one
+              place, in sheets that work like Excel.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild size="lg">
@@ -238,6 +242,18 @@ export default function LandingPage() {
                 ) : null}
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* ------------------------------------------- free tools, no sign-in */}
+        <section id="free-tools" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-24 sm:px-6">
+          <SectionHeading
+            eyebrow="No login needed"
+            title="Free compliance tools"
+            lede="Open these straight away. Create an account when you want your clients saved."
+          />
+          <div className="mt-12">
+            <FreeToolCards />
           </div>
         </section>
 
@@ -326,14 +342,7 @@ export default function LandingPage() {
         {/* ------------------------------------------------------------- FAQ */}
         <section id="faq" className="mx-auto max-w-3xl scroll-mt-24 px-4 pb-24 sm:px-6">
           <SectionHeading eyebrow="FAQ" title="Questions, answered" />
-          <Accordion type="single" collapsible className="mt-10 space-y-3">
-            {FAQ.map((f, i) => (
-              <AccordionItem key={f.q} value={`faq-${i}`} className="rounded-3xl border bg-card px-6 shadow-card">
-                <AccordionTrigger className="py-5 text-base font-semibold hover:no-underline">{f.q}</AccordionTrigger>
-                <AccordionContent className="pb-5 leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <Faq items={FAQ} className="mt-10 space-y-3" />
         </section>
 
         {/* ------------------------------------------------------- final CTA */}

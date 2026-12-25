@@ -8,11 +8,11 @@ import { ModeToggle } from "@/components/mode-toggle";
 import { AccountButton } from "@/components/account-button";
 
 const LINKS = [
-  { href: "#tools", label: "Tools" },
-  { href: "#features", label: "Features" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#privacy", label: "Privacy" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#tools", label: "Tools" },
+  { href: "/#features", label: "Features" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#privacy", label: "Privacy" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 /** Floating pill bar for the marketing page: anchors on the left, the app on the right. */

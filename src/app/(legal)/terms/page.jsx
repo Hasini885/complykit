@@ -1,6 +1,6 @@
 import { legal, site } from "@/config/site";
 
-export const metadata = { title: "Terms of Use" };
+export const metadata = { title: "Terms of Use", alternates: { canonical: "/terms" } };
 
 const UPDATED = "2 November 2026";
 
